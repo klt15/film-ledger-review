@@ -1,0 +1,10 @@
+node_modules/
+ocr-v1/
+.netlify/
+.env
+.env.*
+.DS_Store
+*.log
+*.csv
+*.zip
+*backup*.json

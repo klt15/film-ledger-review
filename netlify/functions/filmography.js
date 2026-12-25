@@ -1,0 +1,3 @@
+const tmdb=require('./_lib/tmdb.cjs');
+const response=(status,data)=>({statusCode:status,headers:{'Content-Type':'application/json','Cache-Control':status===200?'public,max-age=86400':'no-store'},body:JSON.stringify(data)});
+exports.handler=async e=>{let q=e.queryStringParameters||{},id=Number(q.id);if(e.httpMethod!=='GET'||!['directors','actors','franchises'].includes(q.kind)||!Number.isInteger(id)||id<=0)return response(400,{error:'Invalid request'});if(!tmdb.configured())return response(503,{error:'TMDB not configured'});try{return response(200,await tmdb.filmography(q.kind,id))}catch{return response(502,{error:'Filmography unavailable'})}};

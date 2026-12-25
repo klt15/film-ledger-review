@@ -1,0 +1,15 @@
+{
+  "name": "film-ledger-review",
+  "private": true,
+  "dependencies": {
+    "openai": "6.15.0",
+    "tesseract.js": "6.0.1",
+    "tesseract.js-core": "6.0.0",
+    "@tesseract.js-data/eng": "1.0.0"
+  },
+  "scripts": {
+    "test": "node test/smoke.cjs",
+    "start": "node preview.cjs",
+    "build": "node bundle-ocr.cjs"
+  }
+}
